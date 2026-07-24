@@ -1,0 +1,431 @@
+<!--
+  =================================================================
+  HOW TO USE THIS FILE
+  =================================================================
+  1. Keep this file named index.html
+  2. Next to it, keep this folder structure:
+
+     alice-fitness/
+     ├── index.html          <- this file
+     └── assets/
+         ├── images/
+         │   ├── avatar.jpg      <- REPLACE 1: your photo (hero)
+         │   ├── gallery-1.jpg   <- REPLACE 4: your photo (gallery)
+         │   └── gallery-2.jpg   <- REPLACE 5: your photo (gallery)
+         └── video/
+             ├── hip-abductors.mp4  <- REPLACE 2: your gym video
+             └── poster.jpg         <- REPLACE 3: video thumbnail
+
+  3. Search this file for "REPLACE" to find every spot to edit —
+     your photo, your video, and the bracketed [ ] placeholder text
+     (bio, socials, contact) that's written just for you to fill in.
+
+  4. To preview it: double-click index.html to open it in your
+     browser — no install needed. In VS Code you can also install
+     the "Live Server" extension, right-click index.html, and choose
+     "Open with Live Server" for auto-refresh while you edit.
+  =================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masaki's— Training Plan</title>
+<meta name="description" content="Masaki's personal training plan: legs twice a week, push/pull upper body twice a week, one cardio day, and a full weekend of rest.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #16202a;
+    --ink-soft: #545b63;
+    --dark: #16202a;
+    --dark-2: #202b38;
+
+    --legs: #c6421f;
+    --push-pull: #4c4ddc;
+    --cardio: #106f63;
+    --rest: #6b7178;
+
+    --display: 'Poppins', system-ui, sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+
+    --maxw: 1100px;
+    --gap: clamp(1.1rem, 2.6vw, 2rem);
+    --radius: 14px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--body); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  h1,h2,h3{ font-family:var(--display); line-height:1.12; margin:0; }
+  .wrap{ max-width:var(--maxw); margin-inline:auto; padding-inline:clamp(1.25rem,4vw,2.5rem); }
+  .eyebrow{
+    font-family:var(--body); font-weight:700; font-size:.78rem;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--legs);
+    margin-bottom:.7rem; display:block;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:.5em;
+    font-family:var(--body); font-weight:700; font-size:.92rem;
+    padding:.85em 1.5em; border-radius:999px;
+    border:2px solid var(--ink); background:var(--legs); color:#fff;
+    border-color:var(--legs); text-decoration:none; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn.ghost{ background:transparent; color:var(--ink); border-color:var(--ink); }
+  .btn:focus-visible{ outline:3px solid var(--push-pull); outline-offset:3px; }
+
+  /* NAV */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:var(--dark); border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding-block:.9rem; }
+  .brand{ display:flex; align-items:center; gap:.6rem; color:#fff; text-decoration:none;
+    font-family:var(--display); font-weight:700; font-size:1.15rem; }
+  .brand .dot{ width:10px; height:10px; border-radius:50%; background:var(--legs); }
+  .nav-links{ display:flex; gap:clamp(1.2rem,2vw,2rem); list-style:none; margin:0; padding:0; }
+  .nav-links a{ color:#cfd4da; text-decoration:none; font-size:.92rem; font-weight:600;
+    border-bottom:2px solid transparent; padding-block:.3rem; transition:.15s; }
+  .nav-links a:hover{ color:#fff; border-color:var(--legs); }
+  .nav-toggle{
+    display:none; background:none; border:2px solid #fff; border-radius:6px;
+    width:40px; height:36px; position:relative; cursor:pointer;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:""; position:absolute; left:8px; right:8px; height:2px; background:#fff;
+  }
+  .nav-toggle span{ top:17px; }
+  .nav-toggle span::before{ top:-7px; }
+  .nav-toggle span::after{ top:7px; }
+
+  /* HERO */
+  .hero{ background:var(--dark); color:#fff; padding-block:clamp(2.8rem,7vw,5rem); }
+  .hero .wrap{ display:grid; grid-template-columns:1.15fr .85fr; gap:var(--gap); align-items:center; }
+  .hero h1{ font-size:clamp(2.2rem,5.5vw,3.6rem); color:#fff; }
+  .hero h1 span{ color:var(--legs); }
+  .hero p.lede{ color:#c7ccd2; max-width:48ch; margin:1.1rem 0 1.8rem; font-size:clamp(1rem,1.4vw,1.12rem); }
+  .accent-line{
+    width:0; height:4px; background:var(--legs); border-radius:2px;
+    margin-top:.9rem; animation:draw-line 1.1s ease-out .3s forwards;
+  }
+  @keyframes draw-line{ to{ width:120px; } }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:1rem; }
+  .avatar-frame{
+    width:100%; aspect-ratio:1/1; border-radius:50%; overflow:hidden;
+    border:5px solid var(--legs); justify-self:center; max-width:340px;
+    background:var(--dark-2);
+  }
+  .avatar-frame img{ width:100%; height:100%; object-fit:cover; }
+
+  /* SECTIONS */
+  section{ padding-block:clamp(2.8rem,6vw,4.5rem); }
+  .section-head{ max-width:60ch; margin-bottom:clamp(1.6rem,3.5vw,2.4rem); }
+  .section-head h2{ font-size:clamp(1.9rem,4vw,2.6rem); }
+
+  /* WEEKLY PLAN */
+  .plan-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:var(--gap);
+  }
+  .day-card{
+    background:var(--card); border-radius:var(--radius);
+    padding:1.4rem 1.3rem; box-shadow:0 1px 3px rgba(22,32,42,.08);
+    border-top:5px solid var(--rest);
+    opacity:0; transform:translateY(14px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .day-card.visible{ opacity:1; transform:translateY(0); }
+  .day-card.legs{ border-color:var(--legs); }
+  .day-card.push-pull{ border-color:var(--push-pull); }
+  .day-card.cardio{ border-color:var(--cardio); }
+  .day-card.today{ box-shadow:0 6px 18px rgba(22,32,42,.16); position:relative; }
+  .day-card.today::after{
+    content:"Today"; position:absolute; top:-10px; right:1rem;
+    background:var(--ink); color:#fff; font-size:.68rem; font-weight:700;
+    letter-spacing:.06em; text-transform:uppercase; padding:.25em .7em; border-radius:999px;
+  }
+  .day-card h3{ font-size:1.05rem; margin-bottom:.15rem; }
+  .day-tag{
+    display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase; padding:.25em .6em; border-radius:999px; margin-bottom:.7rem;
+    color:#fff;
+  }
+  .legs .day-tag{ background:var(--legs); }
+  .push-pull .day-tag{ background:var(--push-pull); }
+  .cardio .day-tag{ background:var(--cardio); }
+  .rest-day .day-tag{ background:var(--rest); }
+  .day-card ul{ margin:0; padding-left:1.1rem; font-size:.9rem; color:var(--ink-soft); }
+  .day-card li{ margin-bottom:.25rem; }
+  .day-card li.highlight{ color:var(--ink); font-weight:700; }
+
+  /* GALLERY */
+  .gallery-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:var(--gap);
+  }
+  .gallery-item{
+    opacity:0; transform:translateY(14px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .gallery-item.visible{ opacity:1; transform:translateY(0); }
+  .gallery-item img{
+    width:100%; aspect-ratio:4/3; object-fit:cover;
+    border-radius:var(--radius);
+  }
+  .gallery-item figcaption{
+    margin-top:.6rem; font-size:.85rem; color:var(--ink-soft);
+  }
+
+  /* VIDEO */
+  .video-section{ background:var(--dark); color:#fff; }
+  .video-section .section-head p{ color:#c7ccd2; }
+  .video-shell{
+    background:var(--dark-2); border:1px solid rgba(255,255,255,.1);
+    border-radius:var(--radius); padding:clamp(1rem,3vw,1.6rem);
+  }
+  video{ width:100%; border-radius:8px; display:block; background:#000; }
+  .video-caption{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+    font-size:.8rem; color:#9aa1a8; margin-top:.9rem; }
+
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); align-items:start; }
+  .about-grid p{ color:var(--ink-soft); }
+  .socials{ display:flex; gap:.8rem; flex-wrap:wrap; margin-top:1rem; }
+  .socials a{
+    font-size:.85rem; font-weight:700; text-decoration:none;
+    padding:.6em 1.1em; border-radius:999px; border:2px solid var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="dot"></span> ALICE MASAKI</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#plan">Weekly Plan</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#video">Workout Video</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Personal training log</span>
+        <h1>Alice Masaki's<br><span>Weekly Training Plan</span></h1>
+        <div class="accent-line"></div>
+        <p class="lede">Legs twice a week, push and pull upper body twice a week, one cardio day, and a full weekend to recover. Simple, repeatable, and built around consistency.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#plan">See the weekly plan</a>
+          <a class="btn ghost" href="#video">Watch me train</a>
+        </div>
+      </div>
+      <div class="avatar-frame">
+        <!-- REPLACE 1: your photo -->
+        <img src="assets/images/avatar.jpg" alt="Alice Masaki">
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEKLY PLAN -->
+  <section id="plan">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The schedule</span>
+        <h2>My training week</h2>
+      </div>
+      <div class="plan-grid" id="planGrid">
+
+        <div class="day-card legs" data-day="1">
+          <span class="day-tag">Legs</span>
+          <h3>Monday</h3>
+          <ul>
+            <li>Back squats</li>
+            <li>Walking lunges</li>
+            <li class="highlight">Hip abductors</li>
+            <li>Calf raises</li>
+          </ul>
+        </div>
+
+        <div class="day-card push-pull" data-day="2">
+          <span class="day-tag">Push / Pull</span>
+          <h3>Tuesday</h3>
+          <ul>
+            <li>Bench press / rows</li>
+            <li>Shoulder press</li>
+            <li>Lat pulldown</li>
+            <li>Bicep curls / tricep dips</li>
+          </ul>
+        </div>
+
+        <div class="day-card cardio" data-day="3">
+          <span class="day-tag">Cardio</span>
+          <h3>Wednesday</h3>
+          <ul>
+            <li>Treadmill or cycling</li>
+            <li>Interval training</li>
+            <li>Core / mobility work</li>
+          </ul>
+        </div>
+
+        <div class="day-card legs" data-day="4">
+          <span class="day-tag">Legs</span>
+          <h3>Thursday</h3>
+          <ul>
+            <li>Deadlifts</li>
+            <li>Leg press</li>
+            <li class="highlight">Hip abductors</li>
+            <li>Glute bridges</li>
+          </ul>
+        </div>
+
+        <div class="day-card push-pull" data-day="5">
+          <span class="day-tag">Push / Pull</span>
+          <h3>Friday</h3>
+          <ul>
+            <li>Overhead press</li>
+            <li>Pull-ups</li>
+            <li>Face pulls</li>
+            <li>Core finisher</li>
+          </ul>
+        </div>
+
+        <div class="day-card rest-day" data-day="6">
+          <span class="day-tag">Rest</span>
+          <h3>Saturday</h3>
+          <ul>
+            <li>Stretching</li>
+            <li>Optional light walk</li>
+          </ul>
+        </div>
+
+        <div class="day-card rest-day" data-day="0">
+          <span class="day-tag">Rest</span>
+          <h3>Sunday</h3>
+          <ul>
+            <li>Full recovery</li>
+            <li>Meal prep for the week</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">In the gym</span>
+        <h2>A few shots from training</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <!-- REPLACE 4: your photo -->
+          <img src="assets/images/gallery-1.jpg" alt="Describe this training photo for screen readers." width="600" height="450" loading="lazy">
+          <figcaption>Leg day setup, mid-session.</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <!-- REPLACE 5: your photo -->
+          <img src="assets/images/gallery-2.jpg" alt="Describe this training photo for screen readers." width="600" height="450" loading="lazy">
+          <figcaption>Push/pull day, upper body work.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video" class="video-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Leg day, in action</span>
+        <h2>Hip abductors — form check</h2>
+        <p>A clip from one of my Monday/Thursday leg sessions.</p>
+      </div>
+      <div class="video-shell">
+        <!-- REPLACE 2: your gym video. REPLACE 3: a poster/thumbnail image. -->
+        <video controls preload="metadata" playsinline poster="assets/video/poster.jpg" width="1280" height="720">
+          <source src="assets/video/hip-abductors.mp4" type="video/mp4">
+          Your browser doesn't support embedded video.
+        </video>
+        <div class="video-caption">
+          <span>Hip abductor set — leg day</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">About me</span>
+        <h2>Why I train this way</h2>
+        <p>My main goal is to bulk up and build muscle mass. i want to have hit my 78kg in 90 days i can lie and say its for health purpose but to be honest, it's mostly about how I look and feel-pretty much an ego boost.</p>
+        <p>I focuse mainly on my glute and back workouts hence why they have two days per week and hpnestly not a big fan of compound cardio.</p>
+      </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Alice Masaki</strong> — training log</div>
+    <div>Consistency over intensity.</div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Fade-in day cards and gallery photos as they scroll into view
+  const cards = document.querySelectorAll('.day-card, .gallery-item');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  cards.forEach(card => io.observe(card));
+
+  // Highlight today's card based on the visitor's local date
+  const todayIndex = new Date().getDay(); // 0 = Sunday ... 6 = Saturday
+  document.querySelectorAll(`.day-card[data-day="${todayIndex}"]`).forEach(card => {
+    card.classList.add('today');
+  });
+</script>
+</body>
+</html>
